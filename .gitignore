@@ -1,0 +1,33 @@
+# Node / npm
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Environment
+.env
+.env.*
+*.local
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Docker
+docker-compose.override.yml
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+logs/

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ta" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1a237e" />
+  <meta name="description" content="Bijli Bol — Voice-first electricity bill checker and payment in Tamil, Hindi and English" />
+  <title>Bijli Bol | பிஜ்லி போல் | बिजली बोल</title>
+
+  <!-- Google Fonts: Noto for Tamil + Devanagari + Latin (falls back safely offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&family=Noto+Sans+Tamil:wght@400;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<!-- ══════ HEADER ══════ -->
+<header role="banner">
+  <div class="logo">
+    <span class="logo-icon" aria-hidden="true">⚡</span>
+    <span>Bijli Bol</span>
+  </div>
+  <nav class="lang-switcher" aria-label="Language selector">
+    <button class="lang-btn active" data-lang="ta" aria-pressed="true">தமிழ்</button>
+    <button class="lang-btn" data-lang="hi" aria-pressed="false">हिन्दी</button>
+    <button class="lang-btn" data-lang="en" aria-pressed="false">English</button>
+  </nav>
+</header>
+
+<!-- ══════ MAIN ══════ -->
+<main role="main">
+
+  <!-- CAPTION AREA (24px+ high-contrast captions) -->
+  <section class="caption-area" aria-live="polite" aria-atomic="false">
+    <div>
+      <div class="caption-label">You said / நீங்கள் சொன்னது / आपने कहा</div>
+      <div id="heard-text" aria-label="Transcription"></div>
+    </div>
+    <div>
+      <div class="caption-label">Bijli Bol says / சொல்கிறது / कह रहा है</div>
+      <div id="bot-text" aria-label="App response"></div>
+    </div>
+  </section>
+
+  <!-- MIC DENIED / UNSUPPORTED BROWSER -->
+  <div id="mic-denied" role="alert"></div>
+
+  <!-- MIC BUTTON -->
+  <section class="mic-section">
+    <button id="mic-btn" aria-label="Press to speak" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M12 1a4 4 0 0 1 4 4v6a4 4 0 0 1-8 0V5a4 4 0 0 1 4-4zm-1 16.93V20H9v2h6v-2h-2v-2.07A7.001 7.001 0 0 0 19 11h-2a5 5 0 0 1-10 0H5a7.001 7.001 0 0 0 6 6.93z"/>
+      </svg>
+    </button>
+    <div id="mic-label">🎙️ மைக்கை அழுத்து பேசுங்கள்</div>
+
+    <!-- YES/NO-ONLY MODE FALLBACK CONTROLS -->
+    <div class="yesno-panel" id="yesno-panel">
+      <div class="yesno-hint" id="yesno-hint">
+        ஆமா / हाँ / Yes &nbsp;|&nbsp; இல்லை / नहीं / No
+      </div>
+      <div class="confirm-buttons">
+        <button class="confirm-btn confirm-yes" id="yesno-yes-btn">✅ ஆமா / हाँ / Yes</button>
+        <button class="confirm-btn confirm-no" id="yesno-no-btn">❌ இல்லை / नहीं / No</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIGIT CONFIRM & GROUP REPAIR PANEL -->
+  <section id="digit-confirm" role="dialog" aria-labelledby="digit-confirm-label">
+    <div id="digit-confirm-label" class="caption-label">
+      Consumer Number / நுகர்வோர் எண் / उपभोक्ता नंबर
+    </div>
+    <div id="digit-display" aria-live="polite"></div>
+
+    <div class="confirm-buttons" id="confirm-yesno-row">
+      <button class="confirm-btn confirm-yes" id="confirm-yes-btn">
+        ✅ ஆமா / हाँ / Yes
+      </button>
+      <button class="confirm-btn confirm-no" id="confirm-no-btn">
+        ❌ இல்லை / नहीं / No
+      </button>
+    </div>
+
+    <!-- Shown when user says No to fix only the misheard group -->
+    <div id="group-fix-row" class="group-fix-row">
+      <div class="group-fix-label" id="group-fix-label">Which group is wrong?</div>
+      <div class="group-fix-buttons">
+        <button class="group-btn" data-group="0" id="group-btn-0">1st</button>
+        <button class="group-btn" data-group="1" id="group-btn-1">2nd</button>
+        <button class="group-btn" data-group="2" id="group-btn-2">3rd</button>
+        <button class="group-btn group-btn-all" data-group="all" id="group-btn-all">All</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ERROR PANEL -->
+  <section id="error-panel" role="alert">
+    <div class="error-msg"></div>
+    <button id="retry-btn">🔄 Try Again / மீண்டும் / दोबारा</button>
+  </section>
+
+  <!-- BILL RECEIPT CARD -->
+  <section id="receipt-card" aria-labelledby="receipt-title">
+    <div class="receipt-header">
+      <div class="receipt-title" id="receipt-title">
+        ⚡ Electricity Bill / மின் கட்டணம் / बिजली बिल
+      </div>
+      <span class="demo-badge">DEMO</span>
+    </div>
+
+    <div class="receipt-row">
+      <div class="receipt-key">Name / பெயர் / नाम</div>
+      <div class="receipt-value" id="r-name">—</div>
+    </div>
+    <div class="receipt-row">
+      <div class="receipt-key">Consumer No.</div>
+      <div class="receipt-value" id="r-number">—</div>
+    </div>
+    <div class="receipt-row">
+      <div class="receipt-key">Amount Due / தொகை</div>
+      <div class="receipt-value receipt-amount" id="r-amount">—</div>
+    </div>
+    <div class="receipt-row">
+      <div class="receipt-key">Due Date / கடைசி தேதி</div>
+      <div class="receipt-value" id="r-due">—</div>
+    </div>
+    <div class="receipt-row">
+      <div class="receipt-key">Units — This month</div>
+      <div class="receipt-value" id="r-units-cur">—</div>
+    </div>
+    <div class="receipt-row">
+      <div class="receipt-key">Units — Last month</div>
+      <div class="receipt-value" id="r-units-prev">—</div>
+    </div>
+
+    <!-- Mock UPI Approve Box (shown only after user agrees to pay) -->
+    <div id="upi-box" class="upi-box">
+      <div class="upi-security-note" id="upi-security-note">
+        🔒 Enter UPI PIN only on your own phone. Never speak your PIN or OTP.
+      </div>
+      <button id="upi-btn" aria-label="Approve simulated UPI payment">
+        📱 Approve UPI Payment (Demo)
+      </button>
+      <button id="upi-fail-btn" class="upi-fail-btn" aria-label="Simulate payment failure">
+        ⚠️ Simulate Payment Failure (Demo)
+      </button>
+    </div>
+
+    <!-- Paid receipt stamp -->
+    <div class="paid-stamp" id="paid-stamp" role="status">
+      <span class="paid-text"></span>
+      <span class="paid-meta" id="paid-meta"></span>
+    </div>
+
+    <!-- Subtle switch consumer control -->
+    <div class="receipt-footer-actions">
+      <button id="change-consumer-btn" class="link-btn">
+        🔄 Change consumer number
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════ TEST WITHOUT MIC PANEL ══════ -->
+  <section id="test-panel" aria-labelledby="test-title">
+    <div class="test-panel-header">
+      <span class="test-title" id="test-title">🧪 Test without mic</span>
+    </div>
+    <p class="test-hint">
+      No microphone? Tap a phrase below to simulate speaking it.
+      மைக் இல்லையா? கீழே ஒரு பட்டனை தட்டுங்கள்.
+      माइक नहीं? नीचे टैप करें।
+    </p>
+    <div class="test-buttons" id="test-buttons">
+      <!-- Filled by JS -->
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  ⚡ Bijli Bol — Hackathon Demo 2026 · Tamil Nadu · Public Infrastructure Track<br/>
+  Speech recognition via Web Speech API (Chrome). Payment &amp; billing data are simulated (Demo).<br/>
+  MIT License
+</footer>
+
+<script src="/js/app.js"></script>
+</body>
+</html>

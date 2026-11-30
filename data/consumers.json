@@ -1,0 +1,35 @@
+[
+  {
+    "consumer_number": "1234567890",
+    "name": "Murugan Pillai",
+    "name_ta": "முருகன் பிள்ளை",
+    "name_hi": "मुरुगन पिल्लई",
+    "amount": 847,
+    "due_date": "2026-12-15",
+    "units_this_month": 312,
+    "units_last_month": 198,
+    "district": "Tirunelveli"
+  },
+  {
+    "consumer_number": "9876543210",
+    "name": "Lakshmi Devi",
+    "name_ta": "லட்சுமி தேவி",
+    "name_hi": "लक्ष्मी देवी",
+    "amount": 420,
+    "due_date": "2026-12-18",
+    "units_this_month": 145,
+    "units_last_month": 160,
+    "district": "Madurai"
+  },
+  {
+    "consumer_number": "5555001234",
+    "name": "Rajan Sharma",
+    "name_ta": "ராஜன் சர்மா",
+    "name_hi": "राजन शर्मा",
+    "amount": 1230,
+    "due_date": "2026-12-10",
+    "units_this_month": 489,
+    "units_last_month": 310,
+    "district": "Coimbatore"
+  }
+]
